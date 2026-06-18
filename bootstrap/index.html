@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>กรมบริการประชาชน | หน้าหลัก</title>
+
+  <!-- Bootstrap 5.3 (เวอร์ชันล่าสุด) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- ฟอนต์: Sarabun (ฟอนต์มาตรฐานราชการไทย) + Kanit สำหรับหัวเรื่อง -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Kanit:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --navy:#14224a;
+      --navy-2:#1e3164;
+      --navy-3:#27407a;
+      --gold:#c8a14a;
+      --gold-soft:#e3c77e;
+      --paper:#f4f6f9;
+      --ink:#1b2330;
+      --muted:#5c6678;
+      --line:#e2e6ee;
+      --white:#ffffff;
+    }
+
+    *{ scroll-behavior:smooth; }
+    body{
+      font-family:'Sarabun', system-ui, sans-serif;
+      color:var(--ink);
+      background:var(--paper);
+      font-size:1.0625rem;
+      line-height:1.7;
+    }
+    h1,h2,h3,h4,.font-display{ font-family:'Kanit', sans-serif; }
+
+    /* ===== Accessibility skip link ===== */
+    .skip-link{
+      position:absolute; left:-999px; top:0; z-index:2000;
+      background:var(--gold); color:var(--navy); font-weight:600;
+      padding:.6rem 1.2rem; border-radius:0 0 .5rem 0;
+    }
+    .skip-link:focus{ left:0; }
+
+    a{ color:var(--navy-3); }
+    a:hover{ color:var(--gold); }
+    :focus-visible{ outline:3px solid var(--gold); outline-offset:2px; }
+
+    /* ===== Utility / accessibility bar ===== */
+    .gov-utilbar{
+      background:var(--navy); color:#cdd6ea;
+      font-size:.875rem; border-bottom:2px solid var(--gold);
+    }
+    .gov-utilbar a{ color:#cdd6ea; text-decoration:none; }
+    .gov-utilbar a:hover{ color:var(--gold-soft); }
+    .util-btn{
+      background:transparent; border:1px solid #45567f; color:#cdd6ea;
+      width:30px; height:30px; border-radius:50%; line-height:1;
+      display:inline-flex; align-items:center; justify-content:center;
+    }
+    .util-btn:hover{ border-color:var(--gold); color:var(--gold-soft); }
+    .util-btn.active{ background:var(--gold); border-color:var(--gold); color:var(--navy); font-weight:700; }
+
+    /* ===== Header / brand ===== */
+    .gov-header{ background:var(--white); border-bottom:1px solid var(--line); }
+    .brand-emblem{
+      width:58px; height:58px; flex:none;
+      background:linear-gradient(160deg,var(--navy-2),var(--navy));
+      border-radius:50%; display:flex; align-items:center; justify-content:center;
+      box-shadow:0 0 0 3px #fff, 0 0 0 5px var(--gold);
+    }
+    .brand-name{ line-height:1.25; }
+    .brand-name .th{ font-family:'Kanit'; font-weight:700; color:var(--navy); font-size:1.35rem; }
+    .brand-name .en{ color:var(--muted); font-size:.82rem; letter-spacing:.03em; }
+
+    /* ===== Navbar ===== */
+    .navbar-gov{ background:var(--navy); }
+    .navbar-gov .nav-link{
+      color:#dfe5f2 !important; font-weight:500; padding:.85rem 1.1rem;
+      position:relative; border-radius:0;
+    }
+    .navbar-gov .nav-link:hover,
+    .navbar-gov .nav-link.active{ color:#fff !important; }
+    .navbar-gov .nav-link.active::after,
+    .navbar-gov .nav-link:hover::after{
+      content:""; position:absolute; left:1.1rem; right:1.1rem; bottom:.45rem;
+      height:3px; background:var(--gold); border-radius:2px;
+    }
+    .navbar-gov .navbar-toggler{ border-color:#45567f; }
+
+    /* ===== Hero carousel 1600x900 ===== */
+    .hero-carousel{ background:var(--navy); }
+    .hero-carousel .ratio-banner{
+      /* คงสัดส่วน 1600:900 = 16:9 */
+      aspect-ratio:1600 / 900;
+      width:100%;
+    }
+    .hero-carousel svg{ display:block; width:100%; height:100%; }
+    .carousel-caption-gov{
+      position:absolute; inset:auto auto 0 0; width:100%;
+      background:linear-gradient(0deg, rgba(10,16,38,.82) 5%, rgba(10,16,38,.35) 55%, transparent 100%);
+      padding:clamp(1rem,5vw,3.5rem) clamp(1rem,6vw,5rem);
+      text-align:left;
+    }
+    .carousel-caption-gov .eyebrow{
+      display:inline-block; color:var(--navy); background:var(--gold);
+      font-weight:600; font-size:.8rem; letter-spacing:.06em;
+      padding:.25rem .8rem; border-radius:2rem; margin-bottom:.75rem;
+    }
+    .carousel-caption-gov h2{
+      color:#fff; font-weight:700; margin-bottom:.5rem;
+      font-size:clamp(1.4rem, 3.4vw, 3rem); text-shadow:0 2px 20px rgba(0,0,0,.45);
+    }
+    .carousel-caption-gov p{
+      color:#dbe2f1; max-width:46ch; margin-bottom:1.1rem;
+      font-size:clamp(.95rem, 1.6vw, 1.2rem);
+    }
+    .btn-gold{
+      background:var(--gold); border:none; color:var(--navy); font-weight:600;
+      padding:.55rem 1.4rem;
+    }
+    .btn-gold:hover{ background:var(--gold-soft); color:var(--navy); }
+    .carousel-indicators [data-bs-target]{
+      width:34px; height:5px; border-radius:3px; border:none; opacity:.55;
+    }
+    .carousel-indicators .active{ background:var(--gold); opacity:1; }
+    .carousel-control-prev, .carousel-control-next{ width:6%; }
+
+    /* ===== Quick service strip ===== */
+    .service-strip{ margin-top:-2.4rem; position:relative; z-index:5; }
+    .service-card{
+      background:#fff; border:1px solid var(--line); border-radius:1rem;
+      padding:1.4rem 1rem; text-align:center; height:100%;
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .service-card:hover{ transform:translateY(-4px); box-shadow:0 12px 30px rgba(20,34,74,.12); }
+    .service-ico{
+      width:54px; height:54px; border-radius:.9rem; margin:0 auto .75rem;
+      display:flex; align-items:center; justify-content:center;
+      background:rgba(30,49,100,.08); color:var(--navy-2); font-size:1.5rem;
+    }
+    .service-card .label{ font-weight:600; color:var(--navy); display:block; }
+
+    /* ===== Section heading ===== */
+    .section-head{ display:flex; align-items:center; gap:.85rem; margin-bottom:.25rem; }
+    .section-head .bar{ width:6px; height:34px; background:var(--gold); border-radius:3px; }
+    .section-head h2{ color:var(--navy); font-weight:700; margin:0; font-size:1.7rem; }
+    .section-sub{ color:var(--muted); margin-bottom:1.5rem; }
+
+    /* ===== News tabs ===== */
+    .news-tabs{ border-bottom:2px solid var(--line); flex-wrap:wrap; gap:.25rem; }
+    .news-tabs .nav-link{
+      border:none; color:var(--muted); font-weight:600; font-family:'Kanit';
+      padding:.7rem 1.15rem; border-radius:.7rem .7rem 0 0; display:flex; align-items:center; gap:.4rem;
+    }
+    .news-tabs .nav-link:hover{ color:var(--navy); background:rgba(30,49,100,.05); }
+    .news-tabs .nav-link.active{
+      color:var(--navy); background:transparent; position:relative;
+    }
+    .news-tabs .nav-link.active::after{
+      content:""; position:absolute; left:0; right:0; bottom:-2px; height:3px; background:var(--navy);
+    }
+    .news-tabs .nav-link .badge{ background:var(--gold)!important; color:var(--navy); }
+
+    /* News item card */
+    .news-card{
+      background:#fff; border:1px solid var(--line); border-radius:1rem;
+      overflow:hidden; height:100%; transition:box-shadow .18s ease, transform .18s ease;
+    }
+    .news-card:hover{ box-shadow:0 12px 30px rgba(20,34,74,.12); transform:translateY(-3px); }
+    .news-card .thumb{ aspect-ratio:16/9; overflow:hidden; background:var(--navy); }
+    .news-card .thumb svg{ width:100%; height:100%; display:block; }
+    .news-card .body{ padding:1.1rem 1.2rem 1.3rem; }
+    .news-meta{ display:flex; align-items:center; gap:.6rem; margin-bottom:.5rem; flex-wrap:wrap; }
+    .cat-tag{
+      font-size:.75rem; font-weight:600; padding:.18rem .65rem; border-radius:2rem;
+      background:rgba(30,49,100,.09); color:var(--navy-2);
+    }
+    .news-date{ font-size:.82rem; color:var(--muted); display:flex; align-items:center; gap:.3rem; }
+    .news-card h3{ font-size:1.08rem; font-weight:600; color:var(--ink); margin:0 0 .4rem; line-height:1.45; }
+    .news-card p{ color:var(--muted); font-size:.95rem; margin:0 0 .6rem; }
+    .read-more{ font-weight:600; text-decoration:none; font-size:.92rem; }
+    .read-more i{ transition:transform .15s ease; }
+    .read-more:hover i{ transform:translateX(4px); }
+
+    /* list-style item (for ประกาศ) */
+    .notice-row{
+      display:flex; gap:1rem; align-items:flex-start; padding:1rem 1.1rem;
+      border:1px solid var(--line); border-radius:.85rem; background:#fff; margin-bottom:.75rem;
+      transition:border-color .15s ease, box-shadow .15s ease;
+    }
+    .notice-row:hover{ border-color:var(--gold); box-shadow:0 6px 18px rgba(20,34,74,.08); }
+    .notice-date{
+      flex:none; width:64px; text-align:center; background:var(--navy); color:#fff;
+      border-radius:.6rem; padding:.5rem .2rem; line-height:1.1;
+    }
+    .notice-date .d{ font-family:'Kanit'; font-weight:700; font-size:1.4rem; display:block; }
+    .notice-date .m{ font-size:.72rem; color:var(--gold-soft); }
+    .notice-row h3{ font-size:1.02rem; margin:0 0 .2rem; font-weight:600; }
+
+    /* ===== Footer ===== */
+    .gov-footer{ background:var(--navy); color:#c2cbe2; }
+    .gov-footer h4{ color:#fff; font-size:1.05rem; font-weight:600; margin-bottom:1rem; }
+    .gov-footer a{ color:#c2cbe2; text-decoration:none; }
+    .gov-footer a:hover{ color:var(--gold-soft); }
+    .footer-bottom{ background:#0e1936; color:#8d99bd; font-size:.85rem; }
+    .social-btn{
+      width:38px; height:38px; border-radius:50%; border:1px solid #3a4a73;
+      display:inline-flex; align-items:center; justify-content:center; color:#c2cbe2;
+    }
+    .social-btn:hover{ background:var(--gold); border-color:var(--gold); color:var(--navy); }
+
+    /* ===== Font-size accessibility classes ===== */
+    body.fs-lg{ font-size:1.1875rem; }
+    body.fs-xl{ font-size:1.3125rem; }
+
+    /* ===== Activity table ===== */
+    .activity-section{ background:#fff; border-top:1px solid var(--line); }
+    .activity-table-wrap{
+      border:1px solid var(--line); border-radius:1rem; overflow:hidden;
+      box-shadow:0 6px 24px rgba(20,34,74,.05);
+    }
+    .activity-table{ margin:0; }
+    .activity-table thead th{
+      background:var(--navy); color:#fff; font-family:'Kanit'; font-weight:500;
+      border:none; padding:.95rem 1.1rem; white-space:nowrap; vertical-align:middle;
+    }
+    .activity-table tbody td{
+      padding:1rem 1.1rem; border-color:var(--line); color:var(--ink); vertical-align:middle;
+    }
+    .activity-table tbody tr:hover{ background:rgba(30,49,100,.035); }
+    .activity-table tbody tr:last-child td{ border-bottom:none; }
+    .act-date{ display:inline-flex; flex-direction:column; line-height:1.05; }
+    .act-date .d{ font-family:'Kanit'; font-weight:700; font-size:1.45rem; color:var(--navy); }
+    .act-date .m{ font-size:.78rem; color:var(--muted); }
+    .activity-table .badge{ font-weight:600; padding:.45rem .7rem; border-radius:2rem; font-size:.78rem; }
+    .act-open{ background:rgba(40,140,90,.12); color:#1f7a4d; }
+    .act-soon{ background:rgba(200,161,74,.18); color:#9a7619; }
+    .act-internal{ background:rgba(30,49,100,.1); color:var(--navy-2); }
+    .dot{ display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:.35rem; vertical-align:middle; }
+    .dot-open{ background:#1f7a4d; }
+    .dot-soon{ background:#c8a14a; }
+    .dot-internal{ background:var(--navy-2); }
+
+    @media (max-width:575.98px){
+      .activity-table thead th,
+      .activity-table tbody td{ padding:.7rem .6rem; font-size:.92rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      *{ scroll-behavior:auto; }
+      .news-card, .service-card{ transition:none; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">ข้ามไปยังเนื้อหาหลัก</a>
+
+  <!-- ===== Utility / Accessibility bar ===== -->
+  <div class="gov-utilbar">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between py-2 gap-2">
+      <div class="d-flex align-items-center gap-3">
+        <span><i class="bi bi-telephone-fill me-1"></i>สายด่วน 1111</span>
+        <span class="d-none d-md-inline"><i class="bi bi-envelope-fill me-1"></i>contact@service.go.th</span>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <div class="d-flex align-items-center gap-1" role="group" aria-label="ปรับขนาดตัวอักษร">
+          <span class="me-1 d-none d-sm-inline">ขนาดอักษร</span>
+          <button class="util-btn" data-fs="sm" title="ตัวอักษรเล็ก" aria-label="ตัวอักษรเล็ก">ก</button>
+          <button class="util-btn active" data-fs="md" title="ตัวอักษรปกติ" aria-label="ตัวอักษรปกติ" style="font-size:.95rem">ก</button>
+          <button class="util-btn" data-fs="lg" title="ตัวอักษรใหญ่" aria-label="ตัวอักษรใหญ่" style="font-size:1.15rem">ก</button>
+        </div>
+        <span class="border-start ps-3"><a href="#"><i class="bi bi-translate me-1"></i>EN</a></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Header ===== -->
+  <header class="gov-header">
+    <div class="container d-flex align-items-center justify-content-between py-3 flex-wrap gap-3">
+      <a href="#" class="d-flex align-items-center gap-3 text-decoration-none">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2l2.4 5.1 5.6.7-4.1 3.9 1.1 5.5L12 19.8 6.9 17.2 8 11.7 3.9 7.8l5.6-.7L12 2z" fill="#c8a14a"/>
+          </svg>
+        </span>
+        <span class="brand-name">
+          <span class="th d-block">กรมบริการประชาชน</span>
+          <span class="en">Department of Citizen Services</span>
+        </span>
+      </a>
+      <form class="d-none d-lg-flex" role="search" onsubmit="return false;">
+        <div class="input-group">
+          <input type="search" class="form-control" placeholder="ค้นหาข้อมูล ข่าวสาร บริการ…" aria-label="ค้นหา" style="min-width:280px;">
+          <button class="btn btn-gold" type="submit" aria-label="ค้นหา"><i class="bi bi-search"></i></button>
+        </div>
+      </form>
+    </div>
+  </header>
+
+  <!-- ===== Navbar ===== -->
+  <nav class="navbar navbar-expand-lg navbar-gov" aria-label="เมนูหลัก">
+    <div class="container">
+      <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="เปิดเมนู">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">หน้าหลัก</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">เกี่ยวกับเรา</a></li>
+          <li class="nav-item"><a class="nav-link" href="#news">ข่าวสาร</a></li>
+          <li class="nav-item"><a class="nav-link" href="#activities">ปฏิทินกิจกรรม</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">บริการประชาชน</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">ข้อมูลเปิดภาครัฐ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">ติดต่อเรา</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- ===== Hero Carousel : 1600x900, 5 ภาพ, เลื่อนทุก 5 วินาที ===== -->
+    <section class="hero-carousel">
+      <div id="heroBanner" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#heroBanner" data-bs-slide-to="0" class="active" aria-current="true" aria-label="ภาพที่ 1"></button>
+          <button type="button" data-bs-target="#heroBanner" data-bs-slide-to="1" aria-label="ภาพที่ 2"></button>
+          <button type="button" data-bs-target="#heroBanner" data-bs-slide-to="2" aria-label="ภาพที่ 3"></button>
+          <button type="button" data-bs-target="#heroBanner" data-bs-slide-to="3" aria-label="ภาพที่ 4"></button>
+          <button type="button" data-bs-target="#heroBanner" data-bs-slide-to="4" aria-label="ภาพที่ 5"></button>
+        </div>
+
+        <div class="carousel-inner">
+          <!-- Slide 1 : บริการออนไลน์ -->
+          <div class="carousel-item active">
+            <div class="ratio-banner">
+              <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="บริการภาครัฐออนไลน์">
+                <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#1e3164"/><stop offset="1" stop-color="#0e1b3f"/></linearGradient></defs>
+                <rect width="1600" height="900" fill="url(#g1)"/>
+                <circle cx="1250" cy="220" r="320" fill="#27407a" opacity=".5"/>
+                <circle cx="1400" cy="650" r="180" fill="#c8a14a" opacity=".12"/>
+                <g transform="translate(950,250)">
+                  <rect x="0" y="0" width="420" height="300" rx="20" fill="#fff" opacity=".96"/>
+                  <rect x="0" y="0" width="420" height="60" rx="20" fill="#c8a14a"/>
+                  <rect x="0" y="40" width="420" height="20" fill="#c8a14a"/>
+                  <rect x="35" y="95" width="180" height="22" rx="6" fill="#27407a"/>
+                  <rect x="35" y="135" width="350" height="14" rx="6" fill="#cdd6ea"/>
+                  <rect x="35" y="160" width="300" height="14" rx="6" fill="#cdd6ea"/>
+                  <rect x="35" y="205" width="150" height="44" rx="10" fill="#1e3164"/>
+                  <circle cx="375" cy="227" r="26" fill="#e3c77e"/>
+                  <path d="M363 227l9 9 16-18" stroke="#1e3164" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <g transform="translate(180,560)" opacity=".9">
+                  <rect x="0" y="0" width="120" height="200" rx="16" fill="#c8a14a"/>
+                  <rect x="14" y="18" width="92" height="150" rx="8" fill="#0e1b3f"/>
+                  <circle cx="60" cy="182" r="9" fill="#0e1b3f"/>
+                </g>
+              </svg>
+            </div>
+            <div class="carousel-caption-gov">
+              <span class="eyebrow">บริการดิจิทัล</span>
+              <h2>บริการภาครัฐออนไลน์ ครบจบในที่เดียว</h2>
+              <p>ยื่นคำขอ ชำระค่าธรรมเนียม และติดตามสถานะได้ตลอด 24 ชั่วโมง ไม่ต้องเดินทาง</p>
+              <a href="#" class="btn btn-gold">เข้าใช้บริการ <i class="bi bi-arrow-right ms-1"></i></a>
+            </div>
+          </div>
+
+          <!-- Slide 2 : แจ้งเรื่องร้องเรียน -->
+          <div class="carousel-item">
+            <div class="ratio-banner">
+              <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="แจ้งเรื่องร้องเรียนและติดตามสถานะ">
+                <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#243a73"/><stop offset="1" stop-color="#101d44"/></linearGradient></defs>
+                <rect width="1600" height="900" fill="url(#g2)"/>
+                <circle cx="320" cy="700" r="340" fill="#2c4684" opacity=".45"/>
+                <g transform="translate(900,180)">
+                  <path d="M0 60C0 27 27 0 60 0h360c33 0 60 27 60 60v200c0 33-27 60-60 60H170l-90 80v-80H60c-33 0-60-27-60-60z" fill="#fff" opacity=".96"/>
+                  <rect x="60" y="80" width="360" height="20" rx="10" fill="#27407a"/>
+                  <rect x="60" y="125" width="300" height="16" rx="8" fill="#cdd6ea"/>
+                  <rect x="60" y="160" width="330" height="16" rx="8" fill="#cdd6ea"/>
+                  <rect x="60" y="195" width="200" height="16" rx="8" fill="#cdd6ea"/>
+                </g>
+                <g transform="translate(420,330)">
+                  <circle cx="60" cy="60" r="60" fill="#c8a14a"/>
+                  <path d="M60 28v40M60 84v6" stroke="#101d44" stroke-width="10" stroke-linecap="round"/>
+                </g>
+                <g transform="translate(250,560)" opacity=".85">
+                  <rect x="0" y="0" width="260" height="80" rx="40" fill="#e3c77e" opacity=".2"/>
+                  <circle cx="40" cy="40" r="22" fill="#c8a14a"/>
+                  <rect x="80" y="28" width="150" height="10" rx="5" fill="#c8a14a"/>
+                  <rect x="80" y="48" width="100" height="10" rx="5" fill="#c8a14a" opacity=".6"/>
+                </g>
+              </svg>
+            </div>
+            <div class="carousel-caption-gov">
+              <span class="eyebrow">ร้องเรียน-ร้องทุกข์</span>
+              <h2>แจ้งเรื่อง ติดตามได้ทุกขั้นตอน</h2>
+              <p>ส่งเรื่องร้องเรียนผ่านระบบกลาง พร้อมรับหมายเลขติดตามและการแจ้งเตือนเมื่อมีความคืบหน้า</p>
+              <a href="#" class="btn btn-gold">แจ้งเรื่องร้องเรียน <i class="bi bi-arrow-right ms-1"></i></a>
+            </div>
+          </div>
+
+          <!-- Slide 3 : รับฟังความคิดเห็น -->
+          <div class="carousel-item">
+            <div class="ratio-banner">
+              <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="เปิดรับฟังความคิดเห็นประชาชน">
+                <defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#1b2f63"/><stop offset="1" stop-color="#0c1838"/></linearGradient></defs>
+                <rect width="1600" height="900" fill="url(#g3)"/>
+                <circle cx="1280" cy="640" r="300" fill="#27407a" opacity=".45"/>
+                <g transform="translate(560,250)">
+                  <circle cx="120" cy="120" r="120" fill="#c8a14a"/>
+                  <circle cx="120" cy="95" r="48" fill="#0c1838"/>
+                  <path d="M40 210c0-44 36-72 80-72s80 28 80 72z" fill="#0c1838"/>
+                </g>
+                <g transform="translate(330,300)">
+                  <circle cx="90" cy="90" r="90" fill="#e3c77e"/>
+                  <circle cx="90" cy="72" r="36" fill="#1b2f63"/>
+                  <path d="M30 158c0-33 27-54 60-54s60 21 60 54z" fill="#1b2f63"/>
+                </g>
+                <g transform="translate(880,300)">
+                  <circle cx="90" cy="90" r="90" fill="#5b76b8"/>
+                  <circle cx="90" cy="72" r="36" fill="#0c1838"/>
+                  <path d="M30 158c0-33 27-54 60-54s60 21 60 54z" fill="#0c1838"/>
+                </g>
+                <g transform="translate(1080,180)">
+                  <rect x="0" y="0" width="200" height="120" rx="20" fill="#fff"/>
+                  <path d="M30 120l0 50 50-50z" fill="#fff"/>
+                  <rect x="30" y="35" width="140" height="14" rx="7" fill="#27407a"/>
+                  <rect x="30" y="65" width="100" height="14" rx="7" fill="#cdd6ea"/>
+                </g>
+              </svg>
+            </div>
+            <div class="carousel-caption-gov">
+              <span class="eyebrow">การมีส่วนร่วม</span>
+              <h2>เปิดรับฟังความคิดเห็นประชาชน</h2>
+              <p>ร่วมแสดงความคิดเห็นต่อร่างกฎหมายและนโยบายสาธารณะ เสียงของท่านมีส่วนกำหนดทิศทางประเทศ</p>
+              <a href="#" class="btn btn-gold">ร่วมแสดงความคิดเห็น <i class="bi bi-arrow-right ms-1"></i></a>
+            </div>
+          </div>
+
+          <!-- Slide 4 : ข้อมูลเปิดภาครัฐ -->
+          <div class="carousel-item">
+            <div class="ratio-banner">
+              <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="ข้อมูลเปิดภาครัฐ โปร่งใส ตรวจสอบได้">
+                <defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#22386e"/><stop offset="1" stop-color="#0e1c42"/></linearGradient></defs>
+                <rect width="1600" height="900" fill="url(#g4)"/>
+                <circle cx="300" cy="250" r="260" fill="#2c4684" opacity=".4"/>
+                <g transform="translate(880,200)">
+                  <rect x="0" y="260" width="90" height="240" rx="10" fill="#5b76b8"/>
+                  <rect x="120" y="160" width="90" height="340" rx="10" fill="#c8a14a"/>
+                  <rect x="240" y="80" width="90" height="420" rx="10" fill="#e3c77e"/>
+                  <rect x="360" y="220" width="90" height="280" rx="10" fill="#5b76b8"/>
+                  <path d="M20 250l130-90 120 -70 130 130" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+                  <circle cx="20" cy="250" r="12" fill="#fff"/><circle cx="400" cy="220" r="12" fill="#fff"/>
+                </g>
+                <g transform="translate(360,420)">
+                  <circle cx="110" cy="110" r="110" fill="none" stroke="#c8a14a" stroke-width="16"/>
+                  <line x1="190" y1="190" x2="250" y2="250" stroke="#c8a14a" stroke-width="20" stroke-linecap="round"/>
+                  <path d="M70 110l30 30 55-60" stroke="#e3c77e" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </svg>
+            </div>
+            <div class="carousel-caption-gov">
+              <span class="eyebrow">ความโปร่งใส</span>
+              <h2>ข้อมูลเปิดภาครัฐ โปร่งใส ตรวจสอบได้</h2>
+              <p>เข้าถึงชุดข้อมูลสถิติ งบประมาณ และผลการดำเนินงาน นำไปใช้ต่อยอดได้อย่างอิสระ</p>
+              <a href="#" class="btn btn-gold">เปิดคลังข้อมูล <i class="bi bi-arrow-right ms-1"></i></a>
+            </div>
+          </div>
+
+          <!-- Slide 5 : ศูนย์ราชการสะดวก -->
+          <div class="carousel-item">
+            <div class="ratio-banner">
+              <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="ศูนย์ราชการสะดวก">
+                <defs><linearGradient id="g5" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#1d3068"/><stop offset="1" stop-color="#0c1838"/></linearGradient></defs>
+                <rect width="1600" height="900" fill="url(#g5)"/>
+                <circle cx="1300" cy="280" r="280" fill="#27407a" opacity=".5"/>
+                <g transform="translate(560,210)">
+                  <rect x="-40" y="430" width="560" height="40" rx="8" fill="#c8a14a"/>
+                  <polygon points="240,0 -10,150 490,150" fill="#e3c77e"/>
+                  <rect x="20" y="150" width="40" height="280" fill="#fff"/>
+                  <rect x="120" y="150" width="40" height="280" fill="#fff"/>
+                  <rect x="220" y="150" width="40" height="280" fill="#fff"/>
+                  <rect x="320" y="150" width="40" height="280" fill="#fff"/>
+                  <rect x="420" y="150" width="40" height="280" fill="#fff"/>
+                  <rect x="-10" y="150" width="500" height="22" fill="#c8a14a"/>
+                </g>
+                <g transform="translate(250,560)" opacity=".9">
+                  <circle cx="60" cy="60" r="60" fill="#c8a14a"/>
+                  <path d="M40 60l15 15 30-32" stroke="#0c1838" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </svg>
+            </div>
+            <div class="carousel-caption-gov">
+              <span class="eyebrow">บริการประชาชน</span>
+              <h2>ศูนย์ราชการสะดวก รวดเร็ว เป็นธรรม</h2>
+              <p>มาตรฐานการให้บริการเดียวกันทุกจุดบริการ ลดขั้นตอน ลดเอกสาร เพื่อความสะดวกของประชาชน</p>
+              <a href="#" class="btn btn-gold">ค้นหาจุดบริการ <i class="bi bi-arrow-right ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroBanner" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">ก่อนหน้า</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroBanner" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">ถัดไป</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== Quick services strip ===== -->
+    <section class="container service-strip">
+      <div class="row g-3">
+        <div class="col-6 col-md-3">
+          <a href="#" class="text-decoration-none">
+            <div class="service-card">
+              <span class="service-ico"><i class="bi bi-file-earmark-text"></i></span>
+              <span class="label">ยื่นคำขอออนไลน์</span>
+            </div>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a href="#" class="text-decoration-none">
+            <div class="service-card">
+              <span class="service-ico"><i class="bi bi-search"></i></span>
+              <span class="label">ตรวจสอบสถานะ</span>
+            </div>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a href="#" class="text-decoration-none">
+            <div class="service-card">
+              <span class="service-ico"><i class="bi bi-credit-card"></i></span>
+              <span class="label">ชำระค่าธรรมเนียม</span>
+            </div>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a href="#" class="text-decoration-none">
+            <div class="service-card">
+              <span class="service-ico"><i class="bi bi-headset"></i></span>
+              <span class="label">ติดต่อเจ้าหน้าที่</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== News section with tabs ===== -->
+    <section class="container py-5" id="news">
+      <div class="section-head">
+        <span class="bar" aria-hidden="true"></span>
+        <h2>ข่าวสารและประกาศ</h2>
+      </div>
+      <p class="section-sub">ติดตามข่าวสาร กิจกรรม และประกาศต่าง ๆ ของหน่วยงาน</p>
+
+      <!-- Tabs -->
+      <ul class="nav news-tabs mb-4" id="newsTab" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="tab-news" data-bs-toggle="tab" data-bs-target="#pane-news" type="button" role="tab" aria-controls="pane-news" aria-selected="true">
+            <i class="bi bi-newspaper"></i> ข่าวสาร
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tab-pr" data-bs-toggle="tab" data-bs-target="#pane-pr" type="button" role="tab" aria-controls="pane-pr" aria-selected="false">
+            <i class="bi bi-megaphone"></i> ประชาสัมพันธ์
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tab-jobs" data-bs-toggle="tab" data-bs-target="#pane-jobs" type="button" role="tab" aria-controls="pane-jobs" aria-selected="false">
+            <i class="bi bi-briefcase"></i> สมัครงาน <span class="badge rounded-pill">3</span>
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tab-notice" data-bs-toggle="tab" data-bs-target="#pane-notice" type="button" role="tab" aria-controls="pane-notice" aria-selected="false">
+            <i class="bi bi-pin-angle"></i> ประกาศ
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tab-other" data-bs-toggle="tab" data-bs-target="#pane-other" type="button" role="tab" aria-controls="pane-other" aria-selected="false">
+            <i class="bi bi-three-dots"></i> อื่น ๆ
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content" id="newsTabContent">
+        <!-- ===== ข่าวสาร ===== -->
+        <div class="tab-pane fade show active" id="pane-news" role="tabpanel" aria-labelledby="tab-news" tabindex="0">
+          <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+              <article class="news-card">
+                <div class="thumb">
+                  <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="225" fill="#1e3164"/><circle cx="320" cy="60" r="80" fill="#27407a"/><rect x="40" y="70" width="180" height="16" rx="8" fill="#c8a14a"/><rect x="40" y="100" width="240" height="10" rx="5" fill="#5b76b8"/><rect x="40" y="120" width="200" height="10" rx="5" fill="#5b76b8"/></svg>
+                </div>
+                <div class="body">
+                  <div class="news-meta"><span class="cat-tag">ข่าวประชาสัมพันธ์</span><span class="news-date"><i class="bi bi-calendar3"></i> 15 มิ.ย. 2569</span></div>
+                  <h3>เปิดตัวระบบบริการประชาชนรูปแบบใหม่ เริ่มใช้ทั่วประเทศ</h3>
+                  <p>กรมฯ เปิดให้บริการระบบยื่นคำขอออนไลน์ที่เชื่อมต่อข้อมูลระหว่างหน่วยงาน ลดเวลารอคอย…</p>
+                  <a href="#" class="read-more">อ่านต่อ <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </article>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <article class="news-card">
+                <div class="thumb">
+                  <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="225" fill="#243a73"/><rect x="60" y="40" width="280" height="150" rx="12" fill="#fff" opacity=".95"/><rect x="80" y="60" width="120" height="12" rx="6" fill="#27407a"/><rect x="80" y="90" width="240" height="8" rx="4" fill="#cdd6ea"/><rect x="80" y="110" width="200" height="8" rx="4" fill="#cdd6ea"/><rect x="80" y="150" width="90" height="24" rx="6" fill="#c8a14a"/></svg>
+                </div>
+                <div class="body">
+                  <div class="news-meta"><span class="cat-tag">นโยบาย</span><span class="news-date"><i class="bi bi-calendar3"></i> 12 มิ.ย. 2569</span></div>
+                  <h3>ประชุมคณะกรรมการขับเคลื่อนรัฐบาลดิจิทัล ครั้งที่ 3</h3>
+                  <p>ที่ประชุมเห็นชอบแผนยกระดับบริการภาครัฐสู่ดิจิทัลเต็มรูปแบบภายในปี 2570…</p>
+                  <a href="#" class="read-more">อ่านต่อ <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </article>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <article class="news-card">
+                <div class="thumb">
+                  <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="225" fill="#1b2f63"/><circle cx="120" cy="112" r="60" fill="#c8a14a"/><circle cx="120" cy="92" r="24" fill="#1b2f63"/><path d="M80 170c0-22 18-36 40-36s40 14 40 36z" fill="#1b2f63"/><rect x="210" y="80" width="140" height="12" rx="6" fill="#e3c77e"/><rect x="210" y="105" width="120" height="8" rx="4" fill="#5b76b8"/><rect x="210" y="122" width="100" height="8" rx="4" fill="#5b76b8"/></svg>
+                </div>
+                <div class="body">
+                  <div class="news-meta"><span class="cat-tag">กิจกรรม</span><span class="news-date"><i class="bi bi-calendar3"></i> 8 มิ.ย. 2569</span></div>
+                  <h3>มอบรางวัลข้าราชการดีเด่น ประจำปีงบประมาณ 2569</h3>
+                  <p>พิธีมอบโล่เชิดชูเกียรติแก่บุคลากรที่อุทิศตนให้บริการประชาชนด้วยความซื่อสัตย์…</p>
+                  <a href="#" class="read-more">อ่านต่อ <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== ประชาสัมพันธ์ ===== -->
+        <div class="tab-pane fade" id="pane-pr" role="tabpanel" aria-labelledby="tab-pr" tabindex="0">
+          <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+              <article class="news-card">
+                <div class="thumb"><svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="225" fill="#22386e"/><path d="M120 90l120-40v120l-120-40z" fill="#c8a14a"/><rect x="90" y="80" width="30" height="60" fill="#e3c77e"/><circle cx="290" cy="112" r="36" fill="#5b76b8"/></svg></div>
+                <div class="body">
+                  <div class="news-meta"><span class="cat-tag">ประชาสัมพันธ์</span><span class="news-date"><i class="bi bi-calendar3"></i> 14 มิ.ย. 2569</span></div>
+                  <h3>เชิญชวนใช้แอปพลิเคชัน “ทางรัฐ” รวมบริการภาครัฐในมือถือ</h3>
+                  <p>ดาวน์โหลดฟรีทั้งระบบ iOS และ Android ตรวจสอบสิทธิ ยื่นเอกสาร ได้ในแอปเดียว…</p>
+                  <a href="#" class="read-more">อ่านต่อ <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </article>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <article class="news-card">
+                <div class="thumb"><svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="225" fill="#1d3068"/><rect x="70" y="50" width="260" height="140" rx="14" fill="#fff" opacity=".95"/><rect x="90" y="70" width="140" height="14" rx="7" fill="#27407a"/><rect x="90" y="100" width="220" height="9" rx="4" fill="#cdd6ea"/><rect x="90" y="120" width="180" height="9" rx="4" fill="#cdd6ea"/><circle cx="300" cy="160" r="18" fill="#c8a14a"/></svg></div>
+                <div class="body">
+                  <div class="news-meta"><span class="cat-tag">แจ้งเตือน</span><span class="news-date"><i class="bi bi-calendar3"></i> 10 มิ.ย. 2569</span></div>
+                  <h3>แจ้งปรับปรุงระบบ ในวันที่ 20 มิ.ย. เวลา 22.00–24.00 น.</h3>
+                  <p>ระบบบริการออนไลน์จะปิดปรับปรุงชั่วคราวเพื่อเพิ่มประสิทธิภาพ ขออภัยในความไม่สะดวก…</p>
+                  <a href="#" class="read-more">อ่านต่อ <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </article>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <article class="news-card">
+                <div class="thumb"><svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="225" fill="#243a73"/><circle cx="200" cy="112" r="70" fill="#c8a14a" opacity=".25"/><circle cx="200" cy="112" r="44" fill="#c8a14a"/><path d="M180 112l14 14 28-30" stroke="#1d3068" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div class="body">
+                  <div class="news-meta"><span class="cat-tag">บริการ</span><span class="news-date"><i class="bi bi-calendar3"></i> 5 มิ.ย. 2569</span></div>
+                  <h3>ขยายเวลาให้บริการศูนย์ราชการสะดวก ถึง 18.00 น.</h3>
+                  <p>เพื่ออำนวยความสะดวกแก่ประชาชนวัยทำงาน ทุกจุดบริการเปิดถึงหกโมงเย็นในวันทำการ…</p>
+                  <a href="#" class="read-more">อ่านต่อ <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== สมัครงาน ===== -->
+        <div class="tab-pane fade" id="pane-jobs" role="tabpanel" aria-labelledby="tab-jobs" tabindex="0">
+          <div class="row g-3">
+            <div class="col-12">
+              <div class="notice-row align-items-center">
+                <div class="notice-date"><span class="d">30</span><span class="m">มิ.ย.</span></div>
+                <div class="flex-grow-1">
+                  <span class="cat-tag mb-1 d-inline-block">เปิดรับสมัคร</span>
+                  <h3>รับสมัครนักวิชาการคอมพิวเตอร์ปฏิบัติการ จำนวน 5 อัตรา</h3>
+                  <p class="mb-0 text-muted">เงินเดือน 16,500–18,000 บาท • ปิดรับสมัคร 30 มิ.ย. 2569 • สมัครออนไลน์</p>
+                </div>
+                <a href="#" class="btn btn-outline-primary flex-none">สมัคร</a>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="notice-row align-items-center">
+                <div class="notice-date"><span class="d">28</span><span class="m">มิ.ย.</span></div>
+                <div class="flex-grow-1">
+                  <span class="cat-tag mb-1 d-inline-block">เปิดรับสมัคร</span>
+                  <h3>รับสมัครพนักงานราชการทั่วไป ตำแหน่งนักจัดการงานทั่วไป</h3>
+                  <p class="mb-0 text-muted">เงินเดือน 18,000 บาท • ปิดรับสมัคร 28 มิ.ย. 2569 • สมัครด้วยตนเอง</p>
+                </div>
+                <a href="#" class="btn btn-outline-primary flex-none">สมัคร</a>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="notice-row align-items-center">
+                <div class="notice-date"><span class="d">25</span><span class="m">มิ.ย.</span></div>
+                <div class="flex-grow-1">
+                  <span class="cat-tag mb-1 d-inline-block">เปิดรับสมัคร</span>
+                  <h3>รับสมัครลูกจ้างเหมาบริการ ตำแหน่งเจ้าหน้าที่บันทึกข้อมูล</h3>
+                  <p class="mb-0 text-muted">ค่าจ้าง 15,000 บาท/เดือน • ปิดรับสมัคร 25 มิ.ย. 2569 • สมัครออนไลน์</p>
+                </div>
+                <a href="#" class="btn btn-outline-primary flex-none">สมัคร</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== ประกาศ ===== -->
+        <div class="tab-pane fade" id="pane-notice" role="tabpanel" aria-labelledby="tab-notice" tabindex="0">
+          <div class="row g-3">
+            <div class="col-12">
+              <div class="notice-row">
+                <div class="notice-date"><span class="d">13</span><span class="m">มิ.ย.</span></div>
+                <div>
+                  <h3>ประกาศผู้ชนะการเสนอราคา จ้างพัฒนาระบบสารสนเทศ ปี 2569</h3>
+                  <p class="mb-0 text-muted">ประกาศ ณ วันที่ 13 มิ.ย. 2569 • <a href="#">ดาวน์โหลดเอกสาร (PDF)</a></p>
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="notice-row">
+                <div class="notice-date"><span class="d">11</span><span class="m">มิ.ย.</span></div>
+                <div>
+                  <h3>ประกาศประกวดราคาจัดซื้อครุภัณฑ์คอมพิวเตอร์ ด้วยวิธี e-bidding</h3>
+                  <p class="mb-0 text-muted">วงเงิน 4,200,000 บาท • ยื่นข้อเสนอ 18 มิ.ย. 2569 • <a href="#">รายละเอียด</a></p>
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="notice-row">
+                <div class="notice-date"><span class="d">7</span><span class="m">มิ.ย.</span></div>
+                <div>
+                  <h3>ประกาศรายชื่อผู้มีสิทธิเข้ารับการประเมิน ตำแหน่งนักวิชาการ</h3>
+                  <p class="mb-0 text-muted">ประกาศ ณ วันที่ 7 มิ.ย. 2569 • <a href="#">ตรวจสอบรายชื่อ</a></p>
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="notice-row">
+                <div class="notice-date"><span class="d">3</span><span class="m">มิ.ย.</span></div>
+                <div>
+                  <h3>ประกาศเจตนารมณ์ต่อต้านการทุจริต “องค์กรโปร่งใส ไร้สินบน”</h3>
+                  <p class="mb-0 text-muted">ประกาศ ณ วันที่ 3 มิ.ย. 2569 • <a href="#">อ่านประกาศ</a></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== อื่น ๆ ===== -->
+        <div class="tab-pane fade" id="pane-other" role="tabpanel" aria-labelledby="tab-other" tabindex="0">
+          <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+              <article class="news-card">
+                <div class="body">
+                  <div class="news-meta"><span class="cat-tag">ดาวน์โหลด</span></div>
+                  <h3><i class="bi bi-file-earmark-arrow-down text-primary me-1"></i> แบบฟอร์มคำขอรับบริการ</h3>
+                  <p>รวมแบบฟอร์มราชการที่ใช้บ่อย ทั้งไฟล์ PDF และ Word สำหรับกรอกล่วงหน้า</p>
+                  <a href="#" class="read-more">ดูทั้งหมด <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </article>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <article class="news-card">
+                <div class="body">
+                  <div class="news-meta"><span class="cat-tag">FAQ</span></div>
+                  <h3><i class="bi bi-question-circle text-primary me-1"></i> คำถามที่พบบ่อย</h3>
+                  <p>รวบรวมคำตอบเกี่ยวกับขั้นตอน เอกสาร และค่าธรรมเนียมในการขอรับบริการ</p>
+                  <a href="#" class="read-more">ดูทั้งหมด <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </article>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <article class="news-card">
+                <div class="body">
+                  <div class="news-meta"><span class="cat-tag">กฎหมาย</span></div>
+                  <h3><i class="bi bi-journal-text text-primary me-1"></i> กฎหมายและระเบียบที่เกี่ยวข้อง</h3>
+                  <p>รวมพระราชบัญญัติ กฎกระทรวง และระเบียบที่หน่วยงานถือปฏิบัติ</p>
+                  <a href="#" class="read-more">ดูทั้งหมด <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-4">
+        <a href="#" class="btn btn-outline-primary px-4">ดูข่าวสารทั้งหมด <i class="bi bi-arrow-right ms-1"></i></a>
+      </div>
+    </section>
+
+    <!-- ===== ตารางกิจกรรม ===== -->
+    <section class="activity-section" id="activities">
+      <div class="container py-5">
+        <div class="section-head">
+          <span class="bar" aria-hidden="true"></span>
+          <h2>ปฏิทินกิจกรรม</h2>
+        </div>
+        <p class="section-sub">กำหนดการกิจกรรมและการประชุมที่จะเกิดขึ้นเร็ว ๆ นี้</p>
+
+        <div class="activity-table-wrap">
+          <table class="table activity-table align-middle mb-0">
+            <thead>
+              <tr>
+                <th scope="col" style="width:130px;">วันที่</th>
+                <th scope="col" style="width:130px;">เวลา</th>
+                <th scope="col">กิจกรรม</th>
+                <th scope="col" class="d-none d-md-table-cell">สถานที่</th>
+                <th scope="col" style="width:130px;">สถานะ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="act-date"><span class="d">18</span><span class="m">มิ.ย. 69</span></span></td>
+                <td><i class="bi bi-clock text-muted me-1"></i>09.00–12.00</td>
+                <td>
+                  <strong>อบรมการใช้งานระบบยื่นคำขอออนไลน์</strong>
+                  <span class="d-block d-md-none text-muted small mt-1"><i class="bi bi-geo-alt me-1"></i>ห้องประชุมชั้น 3</span>
+                </td>
+                <td class="d-none d-md-table-cell"><i class="bi bi-geo-alt text-muted me-1"></i>ห้องประชุมชั้น 3</td>
+                <td><span class="badge act-open">เปิดลงทะเบียน</span></td>
+              </tr>
+              <tr>
+                <td><span class="act-date"><span class="d">20</span><span class="m">มิ.ย. 69</span></span></td>
+                <td><i class="bi bi-clock text-muted me-1"></i>13.30–16.30</td>
+                <td>
+                  <strong>เวทีรับฟังความคิดเห็นร่างระเบียบบริการประชาชน</strong>
+                  <span class="d-block d-md-none text-muted small mt-1"><i class="bi bi-geo-alt me-1"></i>ออนไลน์ (Zoom)</span>
+                </td>
+                <td class="d-none d-md-table-cell"><i class="bi bi-camera-video text-muted me-1"></i>ออนไลน์ (Zoom)</td>
+                <td><span class="badge act-open">เปิดลงทะเบียน</span></td>
+              </tr>
+              <tr>
+                <td><span class="act-date"><span class="d">25</span><span class="m">มิ.ย. 69</span></span></td>
+                <td><i class="bi bi-clock text-muted me-1"></i>08.30–17.00</td>
+                <td>
+                  <strong>หน่วยบริการเคลื่อนที่ “รัฐสู่ประชาชน”</strong>
+                  <span class="d-block d-md-none text-muted small mt-1"><i class="bi bi-geo-alt me-1"></i>ลานอเนกประสงค์ เขตหลักสี่</span>
+                </td>
+                <td class="d-none d-md-table-cell"><i class="bi bi-geo-alt text-muted me-1"></i>ลานอเนกประสงค์ เขตหลักสี่</td>
+                <td><span class="badge act-soon">ใกล้ถึงกำหนด</span></td>
+              </tr>
+              <tr>
+                <td><span class="act-date"><span class="d">28</span><span class="m">มิ.ย. 69</span></span></td>
+                <td><i class="bi bi-clock text-muted me-1"></i>10.00–12.00</td>
+                <td>
+                  <strong>ประชุมคณะกรรมการขับเคลื่อนรัฐบาลดิจิทัล ครั้งที่ 4</strong>
+                  <span class="d-block d-md-none text-muted small mt-1"><i class="bi bi-geo-alt me-1"></i>ห้องประชุมใหญ่ ชั้น 5</span>
+                </td>
+                <td class="d-none d-md-table-cell"><i class="bi bi-geo-alt text-muted me-1"></i>ห้องประชุมใหญ่ ชั้น 5</td>
+                <td><span class="badge act-internal">ภายในหน่วยงาน</span></td>
+              </tr>
+              <tr>
+                <td><span class="act-date"><span class="d">2</span><span class="m">ก.ค. 69</span></span></td>
+                <td><i class="bi bi-clock text-muted me-1"></i>09.00–16.00</td>
+                <td>
+                  <strong>สัมมนาวิชาการ “บริการภาครัฐยุคดิจิทัล 2569”</strong>
+                  <span class="d-block d-md-none text-muted small mt-1"><i class="bi bi-geo-alt me-1"></i>โรงแรมเซ็นทรา ศูนย์ราชการ</span>
+                </td>
+                <td class="d-none d-md-table-cell"><i class="bi bi-geo-alt text-muted me-1"></i>โรงแรมเซ็นทรา ศูนย์ราชการ</td>
+                <td><span class="badge act-open">เปิดลงทะเบียน</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3">
+          <div class="d-flex flex-wrap gap-3 small text-muted">
+            <span><span class="dot dot-open"></span> เปิดลงทะเบียน</span>
+            <span><span class="dot dot-soon"></span> ใกล้ถึงกำหนด</span>
+            <span><span class="dot dot-internal"></span> ภายในหน่วยงาน</span>
+          </div>
+          <a href="#" class="btn btn-outline-primary px-4">ดูปฏิทินกิจกรรมทั้งหมด <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="gov-footer pt-5">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <span class="brand-emblem" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24"><path d="M12 2l2.4 5.1 5.6.7-4.1 3.9 1.1 5.5L12 19.8 6.9 17.2 8 11.7 3.9 7.8l5.6-.7L12 2z" fill="#c8a14a"/></svg>
+            </span>
+            <div><strong class="text-white d-block font-display" style="font-size:1.1rem;">กรมบริการประชาชน</strong><span style="font-size:.82rem;">Department of Citizen Services</span></div>
+          </div>
+          <p style="font-size:.92rem;">เลขที่ 99 ถนนแจ้งวัฒนะ แขวงทุ่งสองห้อง<br>เขตหลักสี่ กรุงเทพมหานคร 10210</p>
+          <div class="d-flex gap-2 mt-3">
+            <a href="#" class="social-btn" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-btn" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="social-btn" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            <a href="#" class="social-btn" aria-label="Line"><i class="bi bi-line"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>ลิงก์ด่วน</h4>
+          <ul class="list-unstyled d-flex flex-column gap-2" style="font-size:.92rem;">
+            <li><a href="#">หน้าหลัก</a></li>
+            <li><a href="#">เกี่ยวกับเรา</a></li>
+            <li><a href="#news">ข่าวสาร</a></li>
+            <li><a href="#">บริการประชาชน</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h4>บริการออนไลน์</h4>
+          <ul class="list-unstyled d-flex flex-column gap-2" style="font-size:.92rem;">
+            <li><a href="#">ยื่นคำขอออนไลน์</a></li>
+            <li><a href="#">ตรวจสอบสถานะ</a></li>
+            <li><a href="#">แจ้งเรื่องร้องเรียน</a></li>
+            <li><a href="#">ข้อมูลเปิดภาครัฐ</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h4>ติดต่อ-สอบถาม</h4>
+          <ul class="list-unstyled d-flex flex-column gap-2" style="font-size:.92rem;">
+            <li><i class="bi bi-telephone me-2"></i>สายด่วน 1111</li>
+            <li><i class="bi bi-envelope me-2"></i>contact@service.go.th</li>
+            <li><i class="bi bi-clock me-2"></i>จันทร์–ศุกร์ 08.30–18.00 น.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom py-3">
+      <div class="container d-flex flex-wrap justify-content-between gap-2">
+        <span>© 2569 กรมบริการประชาชน สงวนลิขสิทธิ์</span>
+        <span class="d-flex gap-3">
+          <a href="#" class="text-decoration-none">นโยบายความเป็นส่วนตัว</a>
+          <a href="#" class="text-decoration-none">เงื่อนไขการใช้งาน</a>
+          <a href="#" class="text-decoration-none">แผนผังเว็บไซต์</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 JS bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ===== ปรับขนาดตัวอักษร (Accessibility) =====
+    const fsButtons = document.querySelectorAll('[data-fs]');
+    fsButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.body.classList.remove('fs-lg', 'fs-xl');
+        const size = btn.getAttribute('data-fs');
+        if (size === 'lg') document.body.classList.add('fs-lg');
+        if (size === 'xl') document.body.classList.add('fs-xl');
+        fsButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // ===== ยืนยันรอบ carousel ทุก 5 วินาที =====
+    const banner = document.getElementById('heroBanner');
+    if (banner) {
+      bootstrap.Carousel.getOrCreateInstance(banner, { interval: 5000, ride: 'carousel', pause: 'hover' });
+    }
+  </script>
+</body>
+</html>
